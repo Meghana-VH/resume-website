@@ -1,0 +1,22 @@
+$(document).ready(function () {
+  // Greeting button
+  $("#greetBtn").click(function () {
+    alert("Welcome to my fancy portfolio site! 😊");
+  });
+
+  // Scroll animation for fade-in effect
+  function revealOnScroll() {
+    $(".fade-in").each(function () {
+      let top_of_element = $(this).offset().top;
+      let bottom_of_screen = $(window).scrollTop() + $(window).height();
+
+      if (bottom_of_screen > top_of_element - 50) {
+        $(this).addClass("visible");
+      }
+    });
+  }
+
+  // Trigger reveal on scroll and on page load
+  $(window).on("scroll", revealOnScroll);
+  revealOnScroll();
+});
